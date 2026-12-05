@@ -24,7 +24,15 @@ jobs:
       - name: Install video tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg espeak-ng
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install pillow
 
-      - name: Create and upload Short
+      - name: Create Short
         run: python shorts.py
+
+      - name: Save finished video
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-short
+          path: output/short.mp4
+          retention-days: 7
